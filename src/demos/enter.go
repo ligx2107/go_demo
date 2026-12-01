@@ -14,6 +14,7 @@ import (
 	gr "demos/goroutine"
 	_ "demos/init"
 	"demos/map"
+	netdemo "demos/net"
 	"demos/pointer"
 	ref "demos/reflect"
 	"demos/struct"
@@ -126,5 +127,6 @@ func main() {
 	<-ctx.Done()
 
 	// others
-	fmt.Println("-------------others--------------")
+	fmt.Println("-------------nets--------------")
+	netdemo.TestNet()
 }
