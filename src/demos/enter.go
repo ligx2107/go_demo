@@ -4,7 +4,7 @@ import (
 	"context"
 	ar "demos/array"
 	atomicdemo "demos/atomic"
-	"demos/class"
+	cla "demos/class"
 	"demos/closure"
 	contextdemo "demos/context"
 	dd "demos/defer"
@@ -13,11 +13,11 @@ import (
 	"demos/generic"
 	gr "demos/goroutine"
 	_ "demos/init"
-	"demos/map"
+	md "demos/map"
 	netdemo "demos/net"
 	"demos/pointer"
 	ref "demos/reflect"
-	"demos/struct"
+	sd "demos/struct"
 	syncd "demos/sync"
 	vd "demos/variable"
 	"fmt"
@@ -122,11 +122,12 @@ func main() {
 	// context
 	fmt.Println("------------context----------------")
 	contextdemo.TestContext()
+	contextdemo.TestContextTimeOut()
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Kill, os.Interrupt)
 	defer cancel()
 	<-ctx.Done()
 
-	// others
+	// nets
 	fmt.Println("-------------nets--------------")
 	netdemo.TestNet()
 }

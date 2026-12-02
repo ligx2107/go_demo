@@ -2,6 +2,7 @@ package contextdemo
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 )
@@ -12,6 +13,24 @@ import (
 		2. 用于服务间信息和信号传递
 		3. 用于父子协程间取消信号传递
 		4. 用于设置请求超时等
+
+	context设计思想：父context可以向子context传递取消信号，子context可以继承父context的Deadline和Value
+
+	context的几种创建形式：
+		1. context.Background()  -->  创建根Context
+		2. context.TODO()        -->  暂时无法确定使用哪种context
+		3. context.WithCancel()  -->  创建可以主动取消的context
+		4. context.WithTimeout() -->  创建具有超时时间的context
+		5. context.WithDeadline() --> 创建具有截止时间的context
+		6. context.WithValue()   -->  创建携带数据的context
+		7. context.WithCancelCause() --> 创建可以携带取消原因的context
+		8. context.WithTimeoutCause() --> 创建可以携带超时原因的context
+		9. context.WithDeadlineCause() --> 创建可以携带截止时间原因的context
+		10. context.WithoutCancel() --> 创建一个不继承父context取消信号的context
+
+	context父子关系和取消传播机制
+		1. context通过Parent-Child关系组织起来
+		2. context的取消传播是单向的，parent --> child，支持多级传递
 */
 
 func TestContext() {
@@ -127,11 +146,45 @@ func test1() {
 
 func f1(done chan struct{}) {
 	// 监听chan
-	for {
-		select {
-		case <-done:
-			fmt.Println("协程退出")
-			return
-		}
+	<-done
+	fmt.Println("协程退出")
+	//for {
+	//	select {
+	//	case <-done:
+	//		fmt.Println("协程退出")
+	//		return
+	//	}
+	//}
+}
+
+func query(ctx context.Context) error {
+	select {
+	case <-ctx.Done():
+		fmt.Println("query canceled: ", ctx.Err())
+		return ctx.Err()
+	case <-time.After(5 * time.Second):
+		fmt.Println("query done")
+		return nil
 	}
+}
+
+func TestContextTimeOut() {
+	ctx, cancelFunc := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancelFunc()
+	err := query(ctx)
+	fmt.Println("result: ", err)
+
+	// ctx被取消时自动执行回调函数
+	stop := context.AfterFunc(ctx, func() {
+		fmt.Println("context canceled, execute other operations")
+	})
+
+	fmt.Println("stop: ", stop())
+
+	fmt.Println("-------cancel with cause--------")
+
+	causeCtx, c := context.WithTimeoutCause(context.Background(), 3*time.Second, errors.New("timeout..."))
+	defer c()
+	err = query(causeCtx)
+	fmt.Println("cancel result: ", context.Cause(causeCtx))
 }
