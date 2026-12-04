@@ -1,6 +1,10 @@
 package init
 
-import "time"
+import (
+	internalDemo "demos/init/internal"
+	"fmt"
+	"time"
+)
 
 /**
  *	1. 包内每个源码文件都可以包含一到多个init函数，但编译器不保证执行顺序
@@ -22,4 +26,9 @@ func init() {
 	}()
 
 	<-done
+}
+
+// invoke internal package method
+func init() {
+	fmt.Println(internalDemo.T1())
 }
