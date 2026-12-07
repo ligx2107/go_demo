@@ -1,4 +1,4 @@
-package cla
+package demos
 
 import (
 	"fmt"

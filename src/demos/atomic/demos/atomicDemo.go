@@ -1,4 +1,4 @@
-package atomicdemo
+package demos
 
 import (
 	"fmt"

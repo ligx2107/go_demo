@@ -1,8 +1,15 @@
-package pointer
+package main
 
-// 通过指针，对数据进行交换
-func Swap(pa *int, pb *int) {
-	temp := *pa
-	*pa = *pb
-	*pb = temp
+import (
+	"demos/pointer/demos"
+	"fmt"
+)
+
+func main() {
+	// pointer
+	fmt.Println("-------------pointer--------------")
+	ia, ib := 10, 20
+	fmt.Println("before swap: ia =", ia, "ib =", ib)
+	demos.Swap(&ia, &ib)
+	fmt.Println("after swap: ia =", ia, "ib =", ib)
 }

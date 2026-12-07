@@ -1,28 +1,7 @@
 package main
 
 import (
-	"context"
-	ar "demos/array"
-	atomicdemo "demos/atomic"
-	cla "demos/class"
-	"demos/closure"
-	contextdemo "demos/context"
-	dd "demos/defer"
-	err "demos/errors"
-	fun "demos/function"
-	"demos/generic"
-	gr "demos/goroutine"
 	_ "demos/init"
-	md "demos/map"
-	netdemo "demos/net"
-	"demos/pointer"
-	ref "demos/reflect"
-	sd "demos/struct"
-	syncd "demos/sync"
-	vd "demos/variable"
-	"fmt"
-	"os"
-	"os/signal"
 )
 
 /**
@@ -42,92 +21,4 @@ import (
 
 func main() {
 	// 调用导入文件内方法，使用"包名.方法名"根式，与文件路径无关
-	// variable declaration
-	fmt.Println("--------------variable declaration---------------")
-	vd.VariableDeclaration()
-	vd.ConstAndIota()
-
-	// function
-	fmt.Println("-------------function--------------")
-	fun.TestFunction()
-
-	// pointer
-	fmt.Println("-------------pointer--------------")
-	ia, ib := 10, 20
-	fmt.Println("before swap: ia =", ia, "ib =", ib)
-	pointer.Swap(&ia, &ib)
-	fmt.Println("after swap: ia =", ia, "ib =", ib)
-
-	// defer
-	fmt.Println("-------------defer--------------")
-	dd.DeferFunc()
-	dd.DeferReturnFunc()
-	dd.DeferClosure()
-
-	// array
-	fmt.Println("-------------array--------------")
-	ar.TestArray()
-
-	// map
-	fmt.Println("-------------map--------------")
-	md.TestMap()
-
-	// struct
-	fmt.Println("-------------struct--------------")
-	sd.TestStruct()
-	sd.TestStructTag()
-
-	// class
-	fmt.Println("-------------class--------------")
-	cla.TestClass()
-	cla.TestInherit()
-	cla.TestPolymorphisms()
-	cla.TestAssertion()
-	cla.TestPair()
-	cla.TestMethodSet()
-
-	// reflect
-	fmt.Println("-------------reflect--------------")
-	ref.TestReflect()
-
-	// goroutine
-	fmt.Println("-------------goroutine--------------")
-	gr.TestGosched()
-	gr.TestGoexit()
-	//gr.TestGoroutine()
-	gr.TestChannel()
-	gr.TestSelect()
-
-	// closure
-	fmt.Println("-------------closure--------------")
-	closure.TestClosure()
-
-	// error
-	fmt.Println("-------------error--------------")
-	err.TestErrorHandle()
-	err.TestPanic()
-
-	// sync
-	fmt.Println("-------------sync---------------")
-	syncd.TestSync()
-
-	// atomic
-	fmt.Println("-------------atomic---------------")
-	atomicdemo.TestAtomic()
-
-	// generic
-	fmt.Println("-------------generic---------------")
-	generic.TestGeneric()
-
-	// context
-	fmt.Println("------------context----------------")
-	contextdemo.TestContext()
-	contextdemo.TestContextTimeOut()
-	ctx, cancel := signal.NotifyContext(context.Background(), os.Kill, os.Interrupt)
-	defer cancel()
-	<-ctx.Done()
-
-	// nets
-	fmt.Println("-------------nets--------------")
-	netdemo.TestNet()
 }

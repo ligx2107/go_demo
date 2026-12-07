@@ -1,4 +1,4 @@
-package sd
+package demos
 
 import (
 	"encoding/json"

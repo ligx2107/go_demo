@@ -1,4 +1,4 @@
-package variable
+package demos
 
 import (
 	"fmt"
